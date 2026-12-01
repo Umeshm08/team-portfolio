@@ -1,0 +1,200 @@
+:root {
+  --purple: #7b5cff;
+  --purple-2: #9a82ff;
+  --yellow: #ffc233;
+  --teal: #2fe0c0;
+  --muted: #9a98a6;
+}
+* { box-sizing: border-box; }
+html { background: #000; scroll-behavior: auto; }
+body {
+  margin: 0; background: #000; color: #f4f2fa; overflow-x: hidden;
+  font-family: Manrope, Arial, sans-serif; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, ul { margin: 0; }
+
+/* Fixed WebGL canvas behind the content */
+#particle-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; }
+
+/* Right-edge scroll indicator */
+.scroll-rail { position: fixed; right: 6px; top: 50%; width: 3px; height: 44px; margin-top: -22px; z-index: 40; background: #ffffff18; border-radius: 3px; }
+.scroll-rail i { position: absolute; left: 0; width: 3px; height: 14px; background: #ffffff90; border-radius: 3px; top: 0; }
+
+/* Top bar */
+.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 64px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .16em; font-weight: 600; }
+.logo-tri { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 14px solid var(--purple-2); filter: drop-shadow(0 0 8px var(--purple)); transform: rotate(90deg); }
+.nav { display: flex; align-items: center; gap: 26px; font-size: 9px; letter-spacing: .14em; color: #bdbbc9; }
+.nav a:not(.pill):hover { color: #fff; }
+.pill { display: inline-block; background: var(--purple); color: #fff; padding: 9px 16px; border-radius: 30px; font-size: 9px; letter-spacing: .12em; font-weight: 600; transition: background .25s, transform .25s; }
+.pill:hover { background: var(--purple-2); transform: translateY(-1px); }
+
+/* Panels */
+main { position: relative; z-index: 2; }
+.panel { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 110px 9vw 90px; }
+.copy { position: relative; max-width: 380px; }
+.copy.left { margin-right: auto; }
+.copy.right { margin-left: auto; margin-right: 6vw; }
+.copy.center { margin: 0 auto; text-align: center; max-width: 560px; }
+.copy.wide { max-width: 720px; }
+
+.hero h1 { font-size: clamp(52px, 6.4vw, 96px); line-height: 1.02; letter-spacing: -.05em; font-weight: 500; max-width: 560px; }
+.kicker { margin-top: 28px; font-size: 8px; letter-spacing: .16em; color: var(--purple-2); font-weight: 700; }
+.small { margin-top: 14px; font-size: 12px; line-height: 1.75; color: var(--muted); max-width: 340px; }
+.hero .pill, .hero .small { margin-top: 18px; }
+.hero .pill { margin-top: 22px; }
+.panel h2 { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.15; letter-spacing: -.03em; font-weight: 500; }
+.statement { font-size: clamp(16px, 1.6vw, 22px); line-height: 1.5; font-weight: 400; color: #f1effa; text-shadow: 0 0 20px #000; }
+.statement + .statement { margin-top: 26px; }
+
+/* Skills list */
+.skill-list { list-style: none; padding: 0; margin: 20px 0 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.skill-list li { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .06em; color: #ddd; }
+.skill-list b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: #ffffff12; border: 1px solid #ffffff30; color: var(--yellow); }
+
+/* Team carousel */
+.team { justify-content: space-between; }
+.team-copy { max-width: 300px; position: relative; z-index: 3; }
+.team-copy h2 { font-size: clamp(40px, 4vw, 60px); letter-spacing: -.04em; }
+.team-copy h3 { margin-top: 36px; font-size: 14px; font-weight: 500; }
+.carousel { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.member { position: absolute; margin: 0; width: 190px; height: 240px; left: -95px; top: -135px; border-radius: 14px; overflow: hidden; background: #111; will-change: transform, opacity; }
+.member img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.member-meta { position: absolute; left: 120px; top: -50px; width: 220px; display: flex; flex-direction: column; gap: 6px; }
+.member-meta .role { font-size: 8px; letter-spacing: .16em; color: var(--purple-2); font-weight: 700; }
+.member-meta .name { font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+.member-meta .tags { font-size: 9px; letter-spacing: .12em; color: var(--muted); }
+.car-btns { position: absolute; left: 50%; bottom: 14vh; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
+.car-btns button { width: 26px; height: 26px; border-radius: 50%; border: 0; background: var(--purple); color: #fff; font-size: 12px; cursor: pointer; transition: background .25s; }
+.car-btns button:hover { background: var(--teal); }
+
+/* Community */
+.community { justify-content: flex-end; }
+.logos { position: absolute; left: 9vw; top: 0; bottom: 0; width: 55vw; }
+.logos span { position: absolute; left: var(--x); top: var(--y); display: flex; align-items: center; gap: 10px; font-size: 11px; color: #ddd; }
+.tri { display: inline-block; width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 19px solid currentColor; transform: rotate(90deg); }
+.tri.y { color: var(--yellow); } .tri.g { color: var(--teal); } .tri.p { color: var(--purple-2); }
+.community .copy h2 { font-size: clamp(40px, 4vw, 60px); letter-spacing: -.04em; }
+
+/* Closing */
+.closing { flex-direction: column; justify-content: center; }
+.closing .copy h2 { font-size: clamp(26px, 3vw, 42px); }
+.closing .pill { margin-top: 22px; }
+.closing footer { position: absolute; left: 28px; right: 28px; bottom: 18px; display: flex; justify-content: space-between; font-size: 8px; letter-spacing: .1em; color: #6f6d7c; }
+.closing footer nav { display: flex; gap: 20px; }
+.closing footer a:hover { color: #fff; }
+
+/* Mobile */
+@media (max-width: 800px) {
+  .topbar { padding: 0 18px; height: 56px; }
+  .nav a:not(.pill) { display: none; }
+  .panel { padding: 100px 7vw 70px; align-items: flex-end; }
+  .hero { align-items: flex-end; }
+  .copy, .copy.right, .copy.left { max-width: none; margin: 0; }
+  .copy.right, .copy.left { background: linear-gradient(180deg, transparent, #000000c0 28%); padding-top: 40px; }
+  .hero h1 { font-size: 46px; }
+  .small { max-width: none; }
+  .team { flex-direction: column; justify-content: flex-start; align-items: flex-start; }
+  .team-copy { max-width: none; }
+  .carousel { top: 62%; }
+  .member { width: 150px; height: 190px; left: -75px; top: -95px; }
+  .member-meta { left: -90px; top: 110px; width: 180px; }
+  .car-btns { bottom: 6vh; }
+  .community { align-items: flex-end; }
+  .logos { position: relative; width: auto; left: 0; height: 0; }
+  .logos span { font-size: 10px; }
+  .logos span:nth-child(n+4) { display: none; }
+  .logos { position: absolute; left: 7vw; top: 14vh; height: 30vh; width: 86vw; }
+}
+@media (prefers-reduced-motion: reduce) { .scroll-rail i { transition: none; } }
+
+.member img{object-position:center 22%}
+.member-meta .bio{margin-top:8px;font-size:11px;line-height:1.7;color:var(--muted)}
+.member-meta{width:260px}
+
+/* Carousel sits right of the heading so neighbouring photos never cover the text */
+.carousel{left:66%}
+.member-meta{left:-130px;top:125px;width:260px;align-items:center;text-align:center}
+.car-btns{left:66%;bottom:8vh}
+@media (max-width:800px){
+  .carousel{left:50%;top:60%}
+  .member-meta{left:-90px;top:110px;width:180px}
+  .car-btns{left:50%;bottom:5vh}
+}
+
+/* ───── Typography & design refresh: larger, clearer type ───── */
+body{font-family:Inter,Manrope,Arial,sans-serif;font-size:16px}
+h1,h2,h3,h4,.brand,.pill,.nav,.kicker,.member-meta .role{font-family:'Space Grotesk',Inter,Arial,sans-serif}
+.topbar{height:76px;padding:0 4vw;background:linear-gradient(180deg,#000000d0,transparent)}
+.brand{font-size:14px;letter-spacing:.14em}
+.nav{font-size:12px;gap:34px;letter-spacing:.12em;color:#d4d2de}
+.pill{font-size:12px;padding:13px 24px;letter-spacing:.1em;box-shadow:0 0 28px #7b5cff55}
+.copy{max-width:470px}
+.copy.center.wide{max-width:820px}
+.hero h1{font-size:clamp(58px,7.4vw,116px);line-height:1;letter-spacing:-.045em;font-weight:600;max-width:840px;background:linear-gradient(180deg,#fff 30%,#b9a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{font-size:12px;letter-spacing:.18em;margin-top:30px;color:var(--yellow)}
+.small{font-size:17px;line-height:1.7;color:#b4b2c2;max-width:460px;margin-top:18px}
+.hero .pill{margin-top:30px}
+.panel h2{font-size:clamp(36px,3.8vw,60px);line-height:1.08;letter-spacing:-.035em;font-weight:600;color:#fff}
+.statement{font-size:clamp(22px,2.4vw,34px);line-height:1.45;font-weight:500;letter-spacing:-.01em}
+.skill-list{gap:14px;margin:26px 0 10px}
+.skill-list li{font-size:16px;font-weight:500;color:#f1effa}
+.skill-list b{width:40px;height:40px;font-size:15px;background:#7b5cff22;border-color:#7b5cff80;color:#fff}
+.team-copy{max-width:380px}
+.team-copy h2{font-size:clamp(52px,5.2vw,84px)}
+.team-copy h3{font-size:20px;margin-top:30px;color:var(--yellow);font-weight:500}
+.member{width:220px;height:280px;left:-110px;top:-160px;border-radius:18px}
+.member-meta{top:145px;width:340px;left:-170px;gap:8px}
+.member-meta .role{font-size:12px;letter-spacing:.2em}
+.member-meta .name{font-size:32px;letter-spacing:-.03em;font-weight:600}
+.member-meta .tags{font-size:13px;letter-spacing:.1em;color:var(--teal)}
+.member-meta .bio{font-size:15px;line-height:1.65;color:#b4b2c2}
+.car-btns button{width:40px;height:40px;font-size:16px}
+.car-btns{bottom:5vh}
+.logos span{font-size:17px;font-weight:500}
+.tri{transform:rotate(90deg) scale(1.2)}
+.community .copy h2{font-size:clamp(48px,5vw,76px)}
+.closing .copy h2{font-size:clamp(34px,4.2vw,64px)}
+.email-text{font-size:clamp(20px,2.6vw,34px);border-bottom-color:var(--yellow)}
+.closing footer{font-size:12px;bottom:22px}
+@media (max-width:800px){
+  .topbar{height:60px}
+  .hero h1{font-size:52px}
+  .small{font-size:16px}
+  .panel h2{font-size:36px}
+  .statement{font-size:21px}
+  .member{width:160px;height:205px;left:-80px;top:-105px}
+  .member-meta{left:-130px;top:120px;width:260px}
+  .member-meta .name{font-size:26px}
+  .member-meta .bio{font-size:13px}
+  .carousel{top:56%}
+  .logos span{font-size:14px}
+}
+
+@media (min-width:801px){
+  .carousel{top:41%}
+  .member-meta{top:158px;width:380px;left:-190px}
+  .member-meta .bio{font-size:14px;line-height:1.6}
+  .car-btns{bottom:3vh}
+}
+
+/* ───── Fancy team section ───── */
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes ring{to{--a:360deg}}
+.team{overflow:hidden}
+.ghost-name{position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;font:700 clamp(120px,19vw,300px)/1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #ffffff1f;white-space:nowrap;pointer-events:none;z-index:0;transition:opacity .4s}
+.team-copy,.carousel,.car-btns{z-index:2}
+.member{overflow:visible;background:none;cursor:pointer}
+.member img{border-radius:18px;box-shadow:0 20px 60px #000c;transition:transform .2s ease-out;transform-style:preserve-3d}
+.member::before{content:"";position:absolute;inset:-4px;border-radius:22px;z-index:-1;opacity:0;transition:opacity .6s;background:conic-gradient(from var(--a),#7b5cff,#2fe0c0,#ffc233,#ff8a3d,#7b5cff);animation:ring 5s linear infinite}
+.member::after{content:"";position:absolute;inset:-60px;z-index:-2;opacity:0;transition:opacity .6s;background:radial-gradient(closest-side,#7b5cff66,transparent)}
+.member.is-active::before,.member.is-active::after{opacity:1}
+.member-meta .tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;letter-spacing:0}
+.member-meta .tags span{border:1px solid #2fe0c066;background:#2fe0c014;color:var(--teal);padding:6px 12px;border-radius:999px;font-size:12px;letter-spacing:.08em}
+.member-meta .role{background:linear-gradient(90deg,#9a82ff,#ffc233);-webkit-background-clip:text;background-clip:text;color:transparent}
+.car-btns{align-items:center;gap:14px}
+.car-btns .count{font:500 14px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:#b4b2c2;min-width:64px;text-align:center}
+.car-btns button{background:#ffffff10;border:1px solid #ffffff30;backdrop-filter:blur(8px);transition:background .25s,transform .25s}
+.car-btns button:hover{background:var(--purple);transform:scale(1.1)}
+@media (prefers-reduced-motion:reduce){.member::before{animation:none}}

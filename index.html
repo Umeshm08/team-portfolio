@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Umesh M — Engineering student, curious mind, and aspiring developer." />
+    <title>Umesh M — Creative Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Fixed particle canvas that sits behind every section -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="scroll-rail" aria-hidden="true"><i></i></div>
+
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Umesh home"><span class="logo-tri"></span><span class="brand-name">UMESH M</span></a>
+      <nav class="nav">
+        <a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#team">TEAM</a><a href="#contact">CONTACT</a>
+        <a class="pill" href="mailto:umeshmkcet@gmail.com">LET'S TALK</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 0 · Hero (brain, right) -->
+      <section class="panel hero" id="home" data-state="0">
+        <div class="copy left">
+          <h1>Curiosity into creation.</h1>
+          <p class="kicker">ENGINEERING STUDENT · BENGALURU, INDIA</p>
+          <p class="small">I'm Umesh M — exploring the space between engineering, code and ideas that can make a difference. Learning in public, one line at a time.</p>
+          <a class="pill" href="#about">EXPLORE MY WORLD</a>
+        </div>
+      </section>
+
+      <!-- 1 · About (brain moves left, text right) -->
+      <section class="panel" id="about" data-state="1">
+        <div class="copy right">
+          <h2>Learning today. Building tomorrow.</h2>
+          <p class="small">I believe every great idea begins with a question — and every skill begins with the courage to try.</p>
+          <p class="small">I'm a first-year Electronics and Instrumentation Engineering student at Bangalore Institute of Technology, building my foundations in programming and exploring how technology can solve real-world problems.</p>
+          <p class="small">I'm at the beginning of the journey, and that's what makes it exciting.</p>
+        </div>
+      </section>
+
+      <!-- 2 · Chaos (particles scatter) -->
+      <section class="panel" data-state="2">
+        <div class="copy center wide">
+          <p class="statement">Every beginner starts with scattered notes, half-understood ideas and far too many tabs open.</p>
+          <p class="statement">Making sense of it all takes patience, curiosity — and good people to learn alongside.</p>
+        </div>
+      </section>
+
+      <!-- 3 · Skills (lightbulb, left; text right) -->
+      <section class="panel" id="skills" data-state="3">
+        <div class="copy right">
+          <h2>Spark lightbulb moments</h2>
+          <p class="small">Currently learning the fundamentals. Every line of code is another step forward.</p>
+          <ul class="skill-list">
+            <li><b>Py</b> Python</li>
+            <li><b>C</b> C Programming</li>
+            <li><b>5</b> HTML</li>
+            <li><b>3</b> CSS</li>
+          </ul>
+          <p class="small">Also speaking English, Kannada, Telugu and Hindi.</p>
+        </div>
+      </section>
+
+      <!-- 4 · What's next (globe, right; text left) -->
+      <section class="panel" id="work" data-state="4">
+        <div class="copy left">
+          <h2>Build a better world of work</h2>
+          <p class="small">Projects, experiments and milestones will find their place here as I build them. This space is intentionally open — the best chapters are still ahead.</p>
+          <p class="small">My happiest moments are when I'm curious, stuck, and then — finally — it clicks. I want to make things that make that feeling easier for other people.</p>
+          <p class="kicker">MORE TO COME — 2026+</p>
+        </div>
+      </section>
+
+      <!-- 5a · Team carousel -->
+      <section class="panel team" id="team" data-state="5">
+        <div class="ghost-name" aria-hidden="true"></div>
+        <div class="team-copy">
+          <h2>Our team</h2>
+          <h3>Learn with us.</h3>
+          <p class="small">Three first-year Electronics &amp; Instrumentation students sharing this chapter of learning, experimenting and growing together.</p>
+        </div>
+        <div class="carousel">
+          <figure class="member" data-name="Umesh M" data-role="FOUNDER" data-tags="PYTHON · C · HTML · CSS" data-bio="First-year Electronics &amp; Instrumentation student at BIT, building foundations in programming and curious about how technology solves real problems."><img src="/images/umesh.jpeg" alt="Umesh M"></figure>
+          <figure class="member" data-name="Mithun" data-role="CO-LEARNER" data-tags="PYTHON · C" data-bio="First-year Electronics &amp; Instrumentation student at BIT, learning Python and C and exploring how technology solves real problems."><img src="/images/mithun.jpeg" alt="Mithun"></figure>
+          <figure class="member" data-name="Manoj" data-role="CO-LEARNER" data-tags="C PROGRAMMING" data-bio="First-year Electronics &amp; Instrumentation student at BIT, building foundations in C programming and curious about what technology can do."><img src="/images/manoj.jpeg" alt="Manoj"></figure>
+          <div class="member-meta"><span class="role"></span><h4 class="name"></h4><span class="tags"></span><p class="bio"></p></div>
+        </div>
+        <div class="car-btns"><button id="prev" aria-label="Previous">←</button><span class="count"></span><button id="next" aria-label="Next">→</button></div>
+      </section>
+
+      <!-- 5b · Campus & community -->
+      <section class="panel community" data-state="5">
+        <div class="logos">
+          <span style="--x:6%;--y:10%"><i class="tri y"></i>Bangalore Institute of Technology</span>
+          <span style="--x:34%;--y:34%"><i class="tri g"></i>English</span>
+          <span style="--x:2%;--y:56%"><i class="tri y"></i>Kannada</span>
+          <span style="--x:30%;--y:78%"><i class="tri p"></i>Telugu</span>
+          <span style="--x:58%;--y:58%"><i class="tri p"></i>Hindi</span>
+        </div>
+        <div class="copy right">
+          <h2>Our campus</h2>
+          <p class="small">We learn at Bangalore Institute of Technology, Bengaluru — and across four languages, which keeps every conversation interesting.</p>
+        </div>
+      </section>
+
+      <!-- 6 · Closing (swirl) -->
+      <section class="panel closing" id="contact" data-state="6">
+        <div class="copy center">
+          <h2>Every journey starts with a hello.</h2>
+          <a class="pill" href="mailto:umeshmkcet@gmail.com">umeshmkcet@gmail.com</a>
+        </div>
+        <footer>
+          <span>© 2026 Umesh M. Designed to evolve.</span>
+          <nav><a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#team">TEAM</a><a href="#home">TOP ↑</a></nav>
+        </footer>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
